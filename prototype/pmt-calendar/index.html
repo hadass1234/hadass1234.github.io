@@ -273,7 +273,7 @@ button{cursor:pointer}
         <sc-if value="{{dlg.isEdit}}" hint-placeholder-val="{{ true }}"><button onClick="{{dlg.close}}" style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid #E8A9A9;border-radius:6px;background:#fff;font-size:14px;font-weight:600;color:#B42318"><svg class="ico" style="width:18px;height:18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>Delete slot</button></sc-if>
         <div style="display:flex;gap:10px;margin-left:auto">
           <button onClick="{{dlg.close}}" style="height:40px;padding:0 20px;border:1px solid #C9D0D9;border-radius:6px;background:#fff;font-size:14px;font-weight:600;color:#1B232E">Discard</button>
-          <button disabled="{{dlg.saveDisabled}}" onClick="{{dlg.close}}" style="height:40px;padding:0 24px;border:0;border-radius:6px;background:{{dlg.saveBg}};color:#fff;font-size:14px;font-weight:600;cursor:{{dlg.saveCursor}}">Save</button>
+          <button disabled="{{dlg.saveDisabled}}" onClick="{{dlg.save}}" style="height:40px;padding:0 24px;border:0;border-radius:6px;background:{{dlg.saveBg}};color:#fff;font-size:14px;font-weight:600;cursor:{{dlg.saveCursor}}">Save</button>
         </div>
       </div>
     </div>
@@ -286,7 +286,7 @@ button{cursor:pointer}
 class Component extends DCLogic {
 constructor(...a) {
   super(...a);
-  this.state = { open: {}, dlg: null, week: 0, country: 'US', menu: false };
+  this.state = { open: {}, dlg: null, week: 0, country: 'US', menu: false, fixed: {} };
 }
 patch(p) { this.setState({ dlg: Object.assign({}, this.state.dlg, p) }); }
 renderVals() {
@@ -356,7 +356,11 @@ renderVals() {
   ];
   const slug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '');
   const dayText = (c, sp) => { const a = dt(c - 2), b = dt(c + sp - 3); return a.d + ' ' + a.m + (sp > 1 ? ' to ' + b.d + ' ' + b.m : ''); };
-  const hasDot = (n) => wk === 0 && us && (n.children ? n.children.some(hasDot) : !!n.dot);
+  const fixedMap = this.state.fixed || {};
+  const slotKey = (path, sl) => path.join(' / ') + '|' + sl[2];
+  // a row keeps its red dot only while it still has an unresolved invalid slot
+  const leafHasInvalid = (n, path) => !!(n.slots && n.slots.some((sl) => sl[0] === 'I' && !fixedMap[slotKey(path, sl)]));
+  const hasDot = (n, path) => wk === 0 && us && (n.children ? n.children.some((ch) => hasDot(ch, path.concat(ch.label))) : leafHasInvalid(n, path));
   const openNew = (placement, date) => () => this.setState({ dlg: { mode: 'new', placement, retailer: '', startDate: date, startTime: '00:00', endDate: date, endTime: '23:59', locked: false, imageName: '', alt: '', sponsored: false } });
 
   // past weeks and today never show an empty slot: fill them with auto-fill slots
@@ -368,8 +372,10 @@ renderVals() {
     if (sl[0] === 'E') {
       return { empty: true, filled: false, style: 'grid-column:' + sl[1] + ' / span ' + sl[2], aria: 'Empty slot, ' + full + ', ' + dayText(sl[1], sl[2]) + '. Add slot', open: openNew(full, dstr(sl[1])) };
     }
-    const inv = sl[0] === 'I' && wk === 0 && us;
-    const t = inv ? 'S' : sl[0];
+    const key = slotKey(path, sl);
+    const fx = fixedMap[key];
+    const inv = sl[0] === 'I' && wk === 0 && us && !fx;
+    const t = sl[0] === 'I' ? 'S' : sl[0];
     const name = sl[1], c = sl[2], sp = sl[3];
     return {
       empty: false, filled: true,
@@ -378,13 +384,13 @@ renderVals() {
       isS: t === 'S', isM: t === 'M', isA: t === 'A',
       src: SRC[t].label, name, invalid: inv,
       aria: name + ', ' + SRC[t].label + ', ' + dayText(c, sp) + (inv ? ', invalid, required fields missing' : ''),
-      open: () => this.setState({ dlg: { mode: inv ? 'invalid' : 'edit', group, row, src: t, retailer: name, startDate: dstr(c), startTime: '00:00', endDate: dstr(c + sp - 1), endTime: '23:59', locked: wk < 0 || (wk === 0 && c <= 2), imageName: inv ? '' : slug(name) + '_862x324.png', alt: inv ? '' : name, sponsored: false } })
+      open: () => this.setState({ dlg: { mode: inv ? 'invalid' : 'edit', slotKey: inv ? key : null, group, row, src: t, retailer: name, startDate: dstr(c), startTime: '00:00', endDate: dstr(c + sp - 1), endTime: '23:59', locked: wk < 0 || (wk === 0 && c <= 2), imageName: inv ? '' : (fx ? fx.imageName : slug(name) + '_862x324.png'), alt: inv ? '' : (fx ? fx.alt : name), sponsored: false } })
     };
   };
 
   const expandInvalid = (n, path) => {
     const upd = {};
-    const rec = (node, p) => { if (node.children && hasDot(node)) { upd[p.join(' / ')] = true; node.children.forEach((ch) => rec(ch, p.concat(ch.label))); } };
+    const rec = (node, p) => { if (node.children && hasDot(node, p)) { upd[p.join(' / ')] = true; node.children.forEach((ch) => rec(ch, p.concat(ch.label))); } };
     rec(n, path);
     this.setState({ open: Object.assign({}, this.state.open, upd) });
   };
@@ -401,13 +407,13 @@ renderVals() {
       const key = path.join(' / ');
       if (n.children) {
         const expanded = !!this.state.open[key];
-        rows.push({ parent: true, leaf: false, label: n.label, expanded, collapsed: !expanded, dotParent: hasDot(n), dotLeaf: false, dotAria: 'Show invalid slots in ' + n.label, dotAction: () => expandInvalid(n, path), pad: 16 + depth * 22, rowCls: 'band', line: 'none', toggle: () => this.setState({ open: Object.assign({}, this.state.open, { [key]: !expanded }) }) });
+        rows.push({ parent: true, leaf: false, label: n.label, expanded, collapsed: !expanded, dotParent: hasDot(n, path), dotLeaf: false, dotAria: 'Show invalid slots in ' + n.label, dotAction: () => expandInvalid(n, path), pad: 16 + depth * 22, rowCls: 'band', line: 'none', toggle: () => this.setState({ open: Object.assign({}, this.state.open, { [key]: !expanded }) }) });
         if (expanded) walk(n.children, depth + 1, path);
         else collectOnly(n.children, path);
       } else {
         placementOptions.push({ v: key });
         const its = ((wk === 0 && us && n.slots) || gen(key)).map((sl) => item(path, fillToday(key, sl)));
-        rows.push({ parent: false, leaf: true, label: n.label, dotParent: false, dotLeaf: wk === 0 && us && !!n.dot, pad: 16 + depth * 22 + 24, rowCls: '', line: its.some((x) => x.filled) ? 'inset 3px 0 0 ' + (this.props.accent ?? '#2457E6') : 'none', items: its });
+        rows.push({ parent: false, leaf: true, label: n.label, dotParent: false, dotLeaf: leafHasInvalid(n, path) && wk === 0 && us, pad: 16 + depth * 22 + 24, rowCls: '', line: its.some((x) => x.filled) ? 'inset 3px 0 0 ' + (this.props.accent ?? '#2457E6') : 'none', items: its });
       }
     });
   };
@@ -449,6 +455,13 @@ renderVals() {
       saveBg: saveDisabled ? '#C5D2F3' : (this.props.accent ?? '#2457E6'),
       saveCursor: saveDisabled ? 'not-allowed' : 'pointer',
       close: () => this.setState({ dlg: null }),
+      save: () => {
+        if (saveDisabled) return;
+        if (d.mode === 'invalid' && d.slotKey) {
+          const fixed = Object.assign({}, this.state.fixed, { [d.slotKey]: { imageName: d.imageName, alt: d.alt } });
+          this.setState({ fixed, dlg: null });
+        } else this.setState({ dlg: null });
+      },
       setPlacement: (e) => this.patch({ placement: e.target.value }),
       setRetailer: (e) => this.patch({ retailer: e.target.value }),
       setStartDate: (e) => this.patch({ startDate: e.target.value }),
@@ -461,7 +474,7 @@ renderVals() {
     });
   }
 
-  return { accent: this.props.accent ?? '#2457E6', allOpen, allClosed: !allOpen, toggleAll, toggleAllLabel: allOpen ? 'Collapse all' : 'Expand all', rows, placementOptions, retailerOptions, dlg, newSlot: openNew('', wk > 0 ? dstr(2) : '2 Nov 2026'), rangeLabel, days, restart: (e) => { try { const m = e.currentTarget.parentElement.parentElement.querySelector('main'); if (m) m.scrollTop = 0; } catch (x) {} this.setState({ open: {}, dlg: null, week: 0, country: 'US', menu: false }); }, countries, countryName, flagBg: enc(FLAGS[cc]), menuOpen: !!this.state.menu, toggleMenu: () => this.setState({ menu: !this.state.menu }), closeMenu: () => this.setState({ menu: false }), prevWeek: () => this.setState({ week: wk - 1 }), nextWeek: () => this.setState({ week: wk + 1 }), goToday: () => this.setState({ week: 0 }) };
+  return { accent: this.props.accent ?? '#2457E6', allOpen, allClosed: !allOpen, toggleAll, toggleAllLabel: allOpen ? 'Collapse all' : 'Expand all', rows, placementOptions, retailerOptions, dlg, newSlot: openNew('', wk > 0 ? dstr(2) : '2 Nov 2026'), rangeLabel, days, restart: (e) => { try { const m = e.currentTarget.parentElement.parentElement.querySelector('main'); if (m) m.scrollTop = 0; } catch (x) {} this.setState({ open: {}, dlg: null, week: 0, country: 'US', menu: false, fixed: {} }); }, countries, countryName, flagBg: enc(FLAGS[cc]), menuOpen: !!this.state.menu, toggleMenu: () => this.setState({ menu: !this.state.menu }), closeMenu: () => this.setState({ menu: false }), prevWeek: () => this.setState({ week: wk - 1 }), nextWeek: () => this.setState({ week: wk + 1 }), goToday: () => this.setState({ week: 0 }) };
 }
 }
 </script>
