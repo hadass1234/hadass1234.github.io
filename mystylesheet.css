@@ -2986,3 +2986,47 @@ html {
 .pmt-proto-reset-icon { flex: none; }
 /* Tachyons has no focus ring class. */
 .pmt-proto-reset:focus-visible { outline: 2px solid #8fb0ff; outline-offset: 2px; }
+
+/* Footer live location widget */
+.live-pulse::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;background:inherit;animation:livePulse 2s ease-out infinite}
+@keyframes livePulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.live-pulse::after{animation:none}}
+
+/* Button delight */
+/* Three classes plus every link state, so these transitions beat .dim-a:hover/:focus/:active and Tachyons' .link:link/:hover/...
+   (both only transition opacity or color), whichever stylesheet a page loads last. */
+.link.dim-a.btn-delight,.link.dim-a.btn-delight:link,.link.dim-a.btn-delight:visited,.link.dim-a.btn-delight:hover,.link.dim-a.btn-delight:focus,.link.dim-a.btn-delight:active{transition:opacity .15s ease-in,transform .08s ease-out,background-color .3s ease}
+.btn-delight:active{transform:scale(.97)}
+/* 1.15 matches the buttons' existing line-height (18.4px at 16px), so the height does not change. */
+.btn-roll{height:1.15em;line-height:1.15;overflow:hidden}
+.btn-roll>span{transition:transform .38s cubic-bezier(.2,.7,.2,1)}
+.btn-roll>span::after{content:attr(data-t);display:block}
+.btn-idle,.btn-done{transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .2s ease}
+.btn-copy.is-copied .btn-idle{opacity:0}
+.btn-copy.is-copied .btn-done{opacity:1;animation:btnPop .35s cubic-bezier(.2,.7,.2,1)}
+.btn-done .check path{stroke-dasharray:20;stroke-dashoffset:20}
+.btn-copy.is-copied .check path{animation:btnDraw .4s .08s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes btnDraw{to{stroke-dashoffset:0}}
+@keyframes btnPop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.btn-delight:focus-visible .btn-roll>span{transform:translateY(-50%)}
+@media (hover:hover){
+  .btn-delight:hover .btn-roll>span{transform:translateY(-50%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .link.dim-a.btn-delight,.link.dim-a.btn-delight:link,.link.dim-a.btn-delight:visited,.link.dim-a.btn-delight:hover,.link.dim-a.btn-delight:focus,.link.dim-a.btn-delight:active,.btn-roll>span,.btn-idle,.btn-done{transition:none}
+  .btn-delight:active{transform:none}
+  .btn-copy.is-copied .btn-done,.btn-copy.is-copied .check path{animation:none}
+  .btn-copy.is-copied .check path{stroke-dashoffset:0}
+}
+/* Nav links are inline (the ib class is not defined), so a block .btn-roll would break them onto their own lines.
+   inline-flex keeps the label on the text baseline even with overflow:hidden, so nothing moves.
+   flex-start stops the inner span stretching to one line, so translateY(-50%) moves a full line. */
+.nav-roll-ready .btn-roll{display:inline-flex;align-items:flex-start}
+.nav-roll-ready .btn-roll{white-space:nowrap}
+.nav-roll-ready:focus-visible .btn-roll>span{transform:translateY(-50%)}
+@media (hover:hover){
+  .nav-roll-ready:hover .btn-roll>span{transform:translateY(-50%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .nav-roll-ready .btn-roll>span{transition:none}
+}

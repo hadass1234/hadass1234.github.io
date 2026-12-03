@@ -44,15 +44,14 @@
                         Sternberg</a>
                 </div>
                 <div class="db dtc-m dtc-l fl w-100 w-60-m w-75-l tc tr-m tr-l pr0 pr2-l pr2-m mb2 mv2 mv2-m">
-                    <a class="link ib dark-gray f5 f4-l f4-m fw4 pb2 ml1 mr2 nav-hover" href="/work" title="Work">Work</a>
-                    <!-- Blog
-                <a class="link ib dark-gray f5 f4-l f4-m fw4 pb2 ml1 mr2 nav-hover" href="/blog" title="Blog">Blog</a>-->
-                    <a class="link ib dark-gray f5 f4-l f4-m fw4 pb2 ml1 mr2 nav-hover" href="/about" title="About">About</a>
+                    <a class="link ib dark-gray f5 f4-l f4-m fw4 pb2 ml1 mr2 nav-hover" href="/work" title="Work" onclick="gtag('event', 'nav_click', {'event_category': 'navigation', 'event_label': 'work'})">Work</a>
+                    <a class="link ib dark-gray f5 f4-l f4-m fw4 pb2 ml1 mr2 nav-hover" href="/about" title="About" onclick="gtag('event', 'nav_click', {'event_category': 'navigation', 'event_label': 'about'})">About</a>
                     <a class="ib inline-flex v-mid mh0 pl2" target="_blank" title="Linkedin"
                         href="https://www.linkedin.com/in/hadass-sternberg/"
+                        onclick="gtag('event', 'nav_click', {'event_category': 'navigation', 'event_label': 'linkedin'})"
                         onmouseenter="this.querySelector('img').src='/img/linkedin-hs-orange.png'"
                         onmouseleave="this.querySelector('img').src='/img/linkedin-hs-dark-gray.png'">
-                        <img class="iconB" src="/img/linkedin-hs-dark-gray.png">
+                        <img class="iconB" src="/img/linkedin-hs-dark-gray.png" alt="LinkedIn">
                     </a>
                 </div>
             </nav>
@@ -357,22 +356,24 @@
                             Get in touch:</p><br>
                         <!-- Email link
                         <a class="link dt near-white f3 f2-l f2-m fw4 mv0 ex5" href="mailto:info@hadass-sternberg.com" target="_blank">info@hadass-sternberg.com</a>.-->
-                        <a class="f5 dim-a link br-pill pv-2-5 ph-2-5 mb2 mr2 dib white bg-braun-orange" onclick="navigator.clipboard.writeText('info@hadass-sternberg.com').then(() => { this.textContent = 'Copied!'; setTimeout(() => this.textContent = 'Copy email', 2000); })" href="#">Copy email</a>
+                        <a class="f5 dim-a link br-pill pv-2-5 ph-2-5 mb2 mr2 dib white bg-braun-orange" href="mailto:info@hadass-sternberg.com">Copy email</a>
                         <a class="f5 dim-a link br-pill pv-2-5 ph-2-5 mr2 dib mid-gray bg-white" href="/about">More about me</a>
                         <a class="f5 link dim-a br-pill pv-2-5 ph-2-5 mb2 mr2 dib white bg-mid-gray" target="_blank"
                             title="Linkedin" href="https://www.linkedin.com/in/hadass-sternberg/">LinkedIn</a>
                     </div>
                 </div>
             </div>
-            <nav class="dt w-100 mt3 ph4">
-                <div class="fl dtc w-10 pb0 lh-copy">
-                    <a class="link black dib mh1 ex6 f3 fw4 dib pb0" target="_blank" href=""></a>&nbsp;
+            <div class="flex flex-column flex-row-l items-start justify-between w-100 mt3 ph4 lh-copy">
+                <div class="flex items-center flex-wrap f5 moon-gray mb3 mb0-l" id="locationWidget" role="group" aria-label="Current location, local time and weather">
+                    <span class="live-pulse relative dib pa1 br-100 bg-green mr3" aria-hidden="true"></span>
+                    <span class="mr3">Tel Aviv</span>
+                    <span class="mr3" id="tlvTime">--:--</span>
+                    <span class="dn items-center" id="tlvWeather"><span class="db mr2" id="tlvIcon" aria-hidden="true"></span><span id="tlvTemp"></span></span>
                 </div>
-                <div class="fl dtc w-90 pb0 tr tr-l tr-m lh-copy">
-                    <a class="link moon-gray dib tr mh1 f5 fw4 dib pb0" style="text-decoration: none;"
-                        title="Copyright">Designed + Coded + Prompted with 🤍 by Hadass<br>© 2026 all rights reserved</a>
+                <div class="tl tr-l">
+                    <a class="link moon-gray dib f5 fw4 pb0" style="text-decoration: none;" title="Copyright">Designed + Coded + Prompted with 🤍 by Hadass<br>© 2026 all rights reserved</a>
                 </div>
-            </nav>
+            </div>
         </div>
     </footer>
 

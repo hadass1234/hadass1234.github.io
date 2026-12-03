@@ -71,8 +71,8 @@
                         </h1>
                         <div class="flex flex-wrap hero-btns-anim pt4 mb5" style="opacity: 0;">
                             <a class="f5 dim-a link br-pill pv-2-5 ph-2-5 mb2 mr2 dib white bg-braun-orange"
-                                onclick="gtag('event', 'hero_click', {'event_category': 'engagement', 'event_label': 'copy_email'}); navigator.clipboard.writeText('info@hadass-sternberg.com').then(() => { this.textContent = 'Copied!'; setTimeout(() => this.textContent = 'Copy email', 2000); })"
-                                href="#">Copy email</a>
+                                onclick="gtag('event', 'hero_click', {'event_category': 'engagement', 'event_label': 'copy_email'})"
+                                href="mailto:info@hadass-sternberg.com">Copy email</a>
                             <a class="f5 dim-a link br-pill pv-2-5 ph-2-5 mb2 mr2 dib mid-gray bg-white"
                                 onclick="gtag('event', 'hero_click', {'event_category': 'engagement', 'event_label': 'more_about_me'})"
                                 href="/about">More about me</a>
@@ -228,22 +228,24 @@
                         <p class="dt near-white f4 f3-l f3-m fw4 mv0 mb0 lh-text h2-l h3-m"
                             style="text-decoration: none;">
                             Get in touch:</p><br>
-                                                <a class="f5 dim-a link br-pill pv-2-5 ph-2-5 mb2 mr2 dib white bg-braun-orange" onclick="gtag('event', 'footer_click', {'event_category': 'engagement', 'event_label': 'copy_email'}); navigator.clipboard.writeText('info@hadass-sternberg.com').then(() => { this.textContent = 'Copied!'; setTimeout(() => this.textContent = 'Copy email', 2000); })" href="#">Copy email</a>
+                                                <a class="f5 dim-a link br-pill pv-2-5 ph-2-5 mb2 mr2 dib white bg-braun-orange" onclick="gtag('event', 'footer_click', {'event_category': 'engagement', 'event_label': 'copy_email'})" href="mailto:info@hadass-sternberg.com">Copy email</a>
                         <a class="f5 dim-a link br-pill pv-2-5 ph-2-5 mb2 mr2 dib mid-gray bg-white" onclick="gtag('event', 'footer_click', {'event_category': 'engagement', 'event_label': 'more_about_me'})" href="/about">More about me</a>
                         <a class="f5 link dim-a br-pill pv-2-5 ph-2-5 mb2 mr2 dib white bg-mid-gray" target="_blank"
                             title="Linkedin" href="https://www.linkedin.com/in/hadass-sternberg/" onclick="gtag('event', 'footer_click', {'event_category': 'engagement', 'event_label': 'linkedin'})">LinkedIn</a>
                     </div>
                 </div>
             </div>
-            <nav class="dt w-100 mt3 ph4">
-                <div class="fl dtc w-10 pb0 lh-copy">
-                    &nbsp;
+            <div class="flex flex-column flex-row-l items-start justify-between w-100 mt3 ph4 lh-copy">
+                <div class="flex items-center flex-wrap f5 moon-gray mb3 mb0-l" id="locationWidget" role="group" aria-label="Current location, local time and weather">
+                    <span class="live-pulse relative dib pa1 br-100 bg-green mr3" aria-hidden="true"></span>
+                    <span class="mr3">Tel Aviv</span>
+                    <span class="mr3" id="tlvTime">--:--</span>
+                    <span class="dn items-center" id="tlvWeather"><span class="db mr2" id="tlvIcon" aria-hidden="true"></span><span id="tlvTemp"></span></span>
                 </div>
-                <div class="fl dtc w-90 pb0 tr tr-l tr-m lh-copy">
-                    <a class="link moon-gray dib tr mh1 f5 fw4 dib pb0" style="text-decoration: none;"
-                        title="Copyright">Designed + Coded + Prompted with 🤍 by Hadass<br>© 2026 all rights reserved</a>
+                <div class="tl tr-l">
+                    <a class="link moon-gray dib f5 fw4 pb0" style="text-decoration: none;" title="Copyright">Designed + Coded + Prompted with 🤍 by Hadass<br>© 2026 all rights reserved</a>
                 </div>
-            </nav>
+            </div>
         </div>
     </footer>
 
