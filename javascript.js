@@ -522,3 +522,30 @@ function init(){
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}
 })();
+
+// case study cursor pill: "View case study" follows the mouse over case study thumbnails (index, work)
+(function(){
+function init(){
+  var thumbs=[].filter.call(document.querySelectorAll('a.dt[href^="/project-"]'),function(a){return a.querySelector('img');});
+  if(!thumbs.length) return;
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var pill=document.createElement('div');
+  pill.className='case-pill fixed top-0 left-0 z-max br-pill pv2 ph3 f6 fw4 lh-solid nowrap near-black bg-white-40 o-0';
+  pill.setAttribute('aria-hidden','true');
+  var inner=document.createElement('span'); inner.className='case-pill-in db'; inner.textContent='View case study';
+  pill.appendChild(inner); document.body.appendChild(pill);
+  var active=false;
+  function place(e){pill.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0) translate(-50%,-50%)';}
+  function hide(){active=false; pill.classList.remove('is-on','is-down');}
+  thumbs.forEach(function(a){
+    a.classList.add('case-thumb');
+    a.addEventListener('pointerenter',function(e){ if(e.pointerType!=='mouse') return; active=true; place(e); pill.classList.add('is-on'); });
+    a.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') return; if(!active){active=true; pill.classList.add('is-on');} place(e); });
+    a.addEventListener('pointerleave',hide);
+    a.addEventListener('pointerdown',function(){ if(active) pill.classList.add('is-down'); });
+    a.addEventListener('pointerup',function(){ pill.classList.remove('is-down'); });
+  });
+  window.addEventListener('scroll',function(){ if(active) hide(); },{passive:true});
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}
+})();

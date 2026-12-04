@@ -3030,3 +3030,12 @@ html {
 @media (prefers-reduced-motion:reduce){
   .nav-roll-ready .btn-roll>span{transition:none}
 }
+
+/* Case study cursor pill */
+.case-pill{pointer-events:none;transform:translate3d(-100px,-100px,0);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:0 6px 24px rgba(0,0,0,.14);transition:opacity .2s ease}
+.case-pill.is-on{opacity:1}
+.case-pill-in{transform:scale(.6);opacity:0;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .2s ease}
+.case-pill.is-on .case-pill-in{transform:scale(1);opacity:1}
+.case-pill.is-down .case-pill-in{transform:scale(.94);transition-duration:.1s}
+@media (hover:hover) and (pointer:fine){.case-thumb{cursor:none}}
+@media (prefers-reduced-motion:reduce){.case-pill,.case-pill-in{transition:none}.case-pill-in{transform:none}}
