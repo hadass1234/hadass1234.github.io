@@ -3042,8 +3042,5 @@ html {
 
 /* ── AI article: "At a glance" table (ai-ux-research.html) ── */
 /* Colors, borders and spacing come from Tachyons classes in the markup. */
-/* Tachyons has no min-width class: keeps the 5 columns readable, the wrapper scrolls sideways on small screens. */
-.ai-table { min-width: 48rem; }
-.ai-table-scroll { -webkit-overflow-scrolling: touch; }
 /* Tachyons has no focus ring class; the scroll wrapper is focusable for keyboard scrolling. */
 .ai-table-scroll:focus-visible { outline: 2px solid #ed3f1c; outline-offset: 2px; }
