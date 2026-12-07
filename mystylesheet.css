@@ -2987,11 +2987,6 @@ html {
 /* Tachyons has no focus ring class. */
 .pmt-proto-reset:focus-visible { outline: 2px solid #8fb0ff; outline-offset: 2px; }
 
-/* Footer live location widget */
-.live-pulse::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;background:inherit;animation:livePulse 2s ease-out infinite}
-@keyframes livePulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.6);opacity:0}}
-@media (prefers-reduced-motion:reduce){.live-pulse::after{animation:none}}
-
 /* Button delight */
 /* Three classes plus every link state, so these transitions beat .dim-a:hover/:focus/:active and Tachyons' .link:link/:hover/...
    (both only transition opacity or color), whichever stylesheet a page loads last. */
