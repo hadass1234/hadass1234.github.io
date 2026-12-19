@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /old/
+Disallow: /_archive/
+Disallow: /changes/
+Disallow: /text/
+
+Sitemap: https://hadass-sternberg.com/sitemap.xml

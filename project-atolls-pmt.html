@@ -4,6 +4,7 @@
 <head>
     <meta content="text/html; charset=utf-8" />
     <title>Promotional scheduling tool - Hadass Sternberg</title>
+    <meta name="description" content="Case study: redesigning iGraal's internal promotional scheduling tool so the Ops team could trust, review and fix automated slots, prototyped with AI and validated in usability tests.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://unpkg.com/tachyons@4.10.0/css/tachyons.min.css"/>
     <link rel="stylesheet" type="text/css" href="/mystylesheet.css">
@@ -12,7 +13,38 @@
     <link href='https://fonts.googleapis.com/css?family=Raleway' rel='stylesheet'>
     <link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap' rel='stylesheet'>
     <link href='https://fonts.googleapis.com/css?family=Questrial' rel='stylesheet'>
-    </head>
+    
+    <!-- SEO: canonical, link previews, structured data -->
+    <link rel="canonical" href="https://hadass-sternberg.com/project-atolls-pmt">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Hadass Sternberg">
+    <meta property="og:title" content="Promotional scheduling tool - Hadass Sternberg">
+    <meta property="og:description" content="Case study: redesigning iGraal's internal promotional scheduling tool so the Ops team could trust, review and fix automated slots, prototyped with AI and validated in usability tests.">
+    <meta property="og:url" content="https://hadass-sternberg.com/project-atolls-pmt">
+    <meta property="og:image" content="https://hadass-sternberg.com/img/pmt-1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Promotional scheduling tool for iGraal",
+  "headline": "Promotional scheduling tool for iGraal",
+  "description": "Case study: redesigning iGraal's internal promotional scheduling tool so the Ops team could trust, review and fix automated slots, prototyped with AI and validated in usability tests.",
+  "url": "https://hadass-sternberg.com/project-atolls-pmt",
+  "image": "https://hadass-sternberg.com/img/pmt-1.jpg",
+  "dateCreated": "2026",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Hadass Sternberg",
+    "url": "https://hadass-sternberg.com/",
+    "sameAs": [
+      "https://www.linkedin.com/in/hadass-sternberg/"
+    ]
+  }
+}
+    </script>
+</head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YH9C79Y97E"></script>
 <script>
@@ -34,7 +66,7 @@
         <div class="mw80 center w-100 pv3">
             <nav class="db center dt-m dt-l w-100 f3 fw4 ex6 ph3 ph5-l ph4-m">
                 <div class="db dtc-m dtc-l fl w-100 w-40-m w-25-l tc tl-m tl-l pl0 pl2-l pl2-m mb2 mv2 mv2-m">
-                    <a class="link dark-gray f4 fw4 dib pb2 tl mh0 nav-hover" href="/index" title="Home - Hadass Sternberg">Hadass
+                    <a class="link dark-gray f4 fw4 dib pb2 tl mh0 nav-hover" href="/" title="Home - Hadass Sternberg">Hadass
                         Sternberg</a>
                 </div>
                 <div class="db dtc-m dtc-l fl w-100 w-60-m w-75-l tc tr-m tr-l pr0 pr2-l pr2-m mb2 mv2 mv2-m">
@@ -63,10 +95,10 @@
         <main class="bg-near-white pa0 pb2">
             <div class="cf center">
                 <div class="fl w-100 w-50-l pr5-l pr4-m pa0 ph2">
-                    <p class="dt dark-gray f2 fw4 mt0 mb3 lh-title">
+                    <h1 class="dt dark-gray f2 fw4 mt0 mb3 lh-title">
                         iGraal Admin - 2026</br>
                         <span class="silver">Promotional scheduling tool</span>
-                    </p>
+                    </h1>
                     <p class="dt dark-gray f6 f5-l f5-m fw4 mt0 lh-title">
                         <a class="f7 no-underline br-pill v-top bg-washed-yellow ph3 pv2 mt1 mr1 dib gray lh-solid" >IMPROVEMENT</a>
                         <a class="f7 no-underline br-pill v-top bg-white ph3 pv2 mt1 mr1 dib gray lh-solid" >UX</a>
@@ -78,7 +110,7 @@
                 <div class="fl w-100 w-75-m w-50-l phs pr5-l pr4-m pa2">
                     <p class="dt dark-gray f4 fw4 mt0 lh-text mb4">
                         I redesigned the calendar in <a href="https://www.igraal.com" target="_blank" rel="noopener noreferrer" class="hover-term orange-igraal"><span class="orange-igraal">iGraal</span>
-                        <span class="tooltip-box">iGraal is a cashback and coupons platform used by 12M users across 5 country domains including France, Germany, the US, Poland, and Spain, connecting shoppers with retailer promotions.</span>
+                        <span class="tooltip-box">iGraal is a cashback and coupons platform used by 12M users across 5 country domains, connecting shoppers with retailer promotions.</span>
                         </a>’s internal scheduling tool (PMT), used daily by Ops colleagues across five site domains. After slot creation was automated, I added visual cues to the calendar, so Ops can spot invalid slots and see where each slot came from.
                     </p>
                     <p class="dt dark-gray f5 fw4 mt0 lh-copy">
@@ -199,9 +231,9 @@
             </div>
             <!--middle-->
             <div class="fl w-100 w-75-m w-60-l phs pa2 mv3 mv5-l mv4-m">
-                <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                     📰 How Ad placements work on iGraal sites?
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                     iGraal's website surfaces promotional placements - banners, spots, and slots - for retailer partners, live across 5 country domains. Behind the scenes, an internal ops team commissions and schedules these placements through the PMT (Promotional Management Tool): choosing which retailer appears where, on which domain, and for how long, sometimes for a single day, sometimes for a multi-day campaign.
                 </p>
@@ -218,7 +250,7 @@
             <div class="cf center pv0 pv1-l">
                 <div class="fl db w-50 w-50-m w-50-l pa0 pr1 pr2-l pr2-m">
                     <a class="dt">
-                        <img class="db w-100 br4" src="/img/pmt-21.jpg" alt="PMT scheduling view showing a slot being set for a retailer">
+                        <img loading="lazy" decoding="async" class="db w-100 br4" src="/img/pmt-21.jpg" alt="PMT scheduling view showing a slot being set for a retailer">
                     </a>
                     <!--Caption-->
                     <div class="pt2 pb2">
@@ -227,7 +259,7 @@
                 </div>
                 <div class="fl w-50 w-50-m w-50-l center pl1 pl2-l pl2-m">
                     <a class="dt">
-                        <img class="db w-100 br4" src="/img/pmt-3.jpg" alt="Retailer placement live on the iGraal site">
+                        <img loading="lazy" decoding="async" class="db w-100 br4" src="/img/pmt-3.jpg" alt="Retailer placement live on the iGraal site">
                     </a>
                     <!--Caption-->
                     <div class="pt2 pb2">
@@ -246,9 +278,9 @@
             </div>
             <!--middle-->
             <div class="fl w-100 w-75-m w-60-l phs pa2 mv3 mv5-l mv4-m">
-                <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                     🚩 The problem
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                     I joined the project while the engineers were building the automation initiative, and we needed to figure out how to make that automation fit into the Ops colleagues' workflow, who would need to review, trust, and occasionally fix slots.
                     <br><br>
@@ -266,7 +298,7 @@
             <div class="cf center pv0 pv1-l">
                 <div class="fl w-100 center">
                     <a class="dt">
-                        <img class="db w-100 br2 br3-l br3-m" src="/img/pmt-22.jpg" alt="Original PMT view with randomized slot colors">
+                        <img loading="lazy" decoding="async" class="db w-100 br2 br3-l br3-m" src="/img/pmt-22.jpg" alt="Original PMT view with randomized slot colors">
                     </a>
                     <!--Caption-->
                     <div class="pt2 pb2">
@@ -280,7 +312,7 @@
             <div class="cf center pv0 pv1-l">
                 <div class="fl w-100 center">
                     <a class="dt">
-                        <img class="db w-100 br2 br3-l br3-m" src="/img/pmt-7.jpg" alt="PMT">
+                        <img loading="lazy" decoding="async" class="db w-100 br2 br3-l br3-m" src="/img/pmt-7.jpg" alt="PMT">
                     </a>
                     <!--Caption-->
                     <div class="pt2 pb2">
@@ -299,17 +331,17 @@
             </div>
             <!--middle-->
             <div class="fl w-100 w-75-m w-60-l phs pa2 mv3 mv5-l mv4-m">
-                <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                      🎯 Business goal
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                     Reduce manual work for the ops team by automating slot creation, without losing the transparency and control ops relied on to trust and manage the system day to day, across all five domains.
                     <br>Just as important: avoid publishing invalid placements that could harm the business's relationships with retailer partners.
                </p>
                <br>
-               <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+               <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                    🔎 Discovery &amp; research
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                     I started with a scheduling/slot-planning exploration, gathering inspiration and best practices from other B2B and complex-data products on how they visualize statuses, errors, and system-vs-manual actions in dense scheduling views.
                 </p>
@@ -326,7 +358,7 @@
             <div class="cf center pv0 pv1-l">
                 <div class="fl w-100 center">
                     <a class="dt">
-                        <img class="db w-100 br2 br3-l br3-m" src="/img/pmt-9.jpg" alt="PMT">
+                        <img loading="lazy" decoding="async" class="db w-100 br2 br3-l br3-m" src="/img/pmt-9.jpg" alt="PMT">
                     </a>
                     <!--Caption-->
                     <div class="pt2 pb2">
@@ -341,7 +373,7 @@
             <div class="cf center pv0 pv1-l">
                 <div class="fl w-100 center">
                     <a class="dt">
-                        <img class="db w-100 br2 br3-l br3-m" src="/img/pmt-8.jpg" alt="PMT">
+                        <img loading="lazy" decoding="async" class="db w-100 br2 br3-l br3-m" src="/img/pmt-8.jpg" alt="PMT">
                     </a>
                     <!--Caption-->
                     <div class="pt2 pb2">
@@ -360,9 +392,9 @@
             </div>
             <!--middle-->
             <div class="fl w-100 w-75-m w-60-l phs pa2 mv3 mv5-l mv4-m">
-                <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                    🤖 Prototyping with AI
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                     To generate quick designs and feedback, I explored design directions in Figma Make, using AI to quickly build an interactive prototype I could usability test with real users within the project's tight timeline.
                 </p>
@@ -402,9 +434,9 @@
             </div>
             <!--middle-->
             <div class="fl w-100 w-75-m w-60-l phs pa2 mv3 mv5-l mv4-m">
-                <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                     📝 Validating with users
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                     I ran 2 usability sessions in Useberry with 3 ops colleagues, with engineers invited to observe. Each session opened with warm-up questions about their workflow and frustrations with the current product, then moved into structured tasks on my design proposal.
                     <br><br>
@@ -423,7 +455,7 @@
             <div class="cf center pv0 pv1-l">
                 <div class="fl w-100 center">
                     <a class="dt">
-                        <img class="db w-100 br2 br3-l br3-m" src="/img/pmt-25.jpg" alt="PMT">
+                        <img loading="lazy" decoding="async" class="db w-100 br2 br3-l br3-m" src="/img/pmt-25.jpg" alt="PMT">
                     </a>
                     <!--Caption-->
                     <div class="pt2 pb2">
@@ -442,9 +474,9 @@
             </div>
             <!--middle-->
             <div class="fl w-100 w-75-m w-60-l phs pa2 mv3 mv5-l mv4-m">
-                <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                     💡 Key insight
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                     Participants found the indicators design proposal clear and completed the tasks easily.
                     <br><br>
@@ -464,7 +496,7 @@
             <div class="cf center pv0 pv1-l">
                 <div class="fl w-100 center">
                     <a class="dt">
-                        <img class="db w-100 br2 br3-l br3-m" src="/img/pmt-11.jpg" alt="PMT">
+                        <img loading="lazy" decoding="async" class="db w-100 br2 br3-l br3-m" src="/img/pmt-11.jpg" alt="PMT">
                     </a>
                     <!--Caption-->
                     <div class="pt2 pb2">
@@ -483,16 +515,16 @@
             </div>
             <!--middle-->
             <div class="fl w-100 w-75-m w-60-l phs pa2 mv3 mv5-l mv4-m">
-                 <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                 <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                     🔄 From feedback to design
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                    Testing validated the error and source indicators, so they moved into implementation. The feedback also led the team to rethink the color logic and refine the calendar’s orientation cues, adding value for Ops and the business.
                 </p>
                 <br>
-                <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                     🚀 The solution
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                     <span class="orange-igraal">A redesigned slot view with indicators that make every slot’s status and source clear at a glance.</span>
                     <br>
@@ -511,7 +543,7 @@
             <div class="cf center pv0 pv1-l">
                 <div class="fl w-100 center">
                     <a class="dt">
-                        <img class="db w-100 br2 br3-l br3-m" src="/img/pmt-12.jpg" alt="PMT">
+                        <img loading="lazy" decoding="async" class="db w-100 br2 br3-l br3-m" src="/img/pmt-12.jpg" alt="PMT">
                     </a>
                     <!--Caption-->
                     <div class="pt2 pb2">
@@ -580,16 +612,16 @@
             </div>
             <!--middle-->
             <div class="fl w-100 w-75-m w-60-l phs pa2 mv3 mv5-l mv4-m">
-                <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                     1️⃣ Red dot for invalid slots
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                     A red dot marks slots with missing data. It carries up the category path, so Ops can find an invalid slot without expanding every category.
                 </p>
                 <br>
-                 <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                 <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                     2️⃣ Color coding for paid slots
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                    Paid slots are green regardless of their data source, and unpaid fillers are gray. Ops get a faster overview of what is booked, including when they manage accounts on other internal platforms.
                 </p>
@@ -606,7 +638,7 @@
             <div class="cf center pv0 pv1-l">
                 <div class="fl w-100 center">
                     <a class="dt">
-                        <img class="db w-100 br2 br3-l br3-m" src="/img/pmt-26.jpg" alt="PMT">
+                        <img loading="lazy" decoding="async" class="db w-100 br2 br3-l br3-m" src="/img/pmt-26.jpg" alt="PMT">
                     </a>
                     <!--Caption-->
                     <div class="pt2 pb2">
@@ -625,16 +657,16 @@
             </div>
             <!--middle-->
             <div class="fl w-100 w-75-m w-60-l phs pa2 mv3 mv5-l mv4-m">
-                <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                     3️⃣ Icons for slot source
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                     Each slot now has an icon showing how it was created, manually or by automation, so Ops can see the source at a glance.
                 </p>
                 <br>
-                 <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                 <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                     4️⃣ Additional: Consistent sidebar indicators and a "today" highlight
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                     Users also asked for two refinements, and both made it into this iteration. The light blue line on the left now has one consistent meaning: the placement has scheduled slots in the week view. Today is now highlighted in the calendar, so Ops can find their place in the week quickly.
                 </p>
@@ -652,9 +684,9 @@
                 <div class="fl db w-50 w-50-m w-50-l pa0 pr1 pr2-l pr2-m">
                     <a class="dt">
                         <div class="img-cycle">
-                            <img class="db w-100 br4" src="/img/pmt-gif-7.jpg" alt="Hovering the cloud icon on a partner cell shows a Salesforce tooltip">
-                            <img class="db w-100 br4" src="/img/pmt-gif-8.jpg" alt="Hovering the person icon on a partner cell shows a Manual tooltip">
-                            <img class="db w-100 br4" src="/img/pmt-gif-9.jpg" alt="Hovering the shuffle icon on a partner cell shows an Autofill tooltip">
+                            <img loading="lazy" decoding="async" class="db w-100 br4" src="/img/pmt-gif-7.jpg" alt="Hovering the cloud icon on a partner cell shows a Salesforce tooltip">
+                            <img loading="lazy" decoding="async" class="db w-100 br4" src="/img/pmt-gif-8.jpg" alt="Hovering the person icon on a partner cell shows a Manual tooltip">
+                            <img loading="lazy" decoding="async" class="db w-100 br4" src="/img/pmt-gif-9.jpg" alt="Hovering the shuffle icon on a partner cell shows an Autofill tooltip">
                         </div>
                     </a>
                     <!--Caption -->
@@ -664,7 +696,7 @@
                 </div>
                 <div class="fl w-50 w-50-m w-50-l center pl1 pl2-l pl2-m">
                     <a class="dt">
-                        <img class="db w-100 br4" src="/img/pmt-30.jpg" alt="PMT">
+                        <img loading="lazy" decoding="async" class="db w-100 br4" src="/img/pmt-30.jpg" alt="PMT">
                     </a>
                     <!--Caption -->
                     <div class="pt2 pb2">
@@ -683,15 +715,15 @@
             </div>
             <!--middle-->
             <div class="fl w-100 w-75-m w-60-l phs pa2 mv3 mv5-l mv4-m">
-                <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                     📈 The outcome
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                     The redesigned PMT shipped alongside the automation work, for Ops teams across five country domains. I moved teams shortly after launch, so I have no post-launch data, but testing was clear: all 3 Ops participants completed both tasks, including finding the error slot, and rated the experience 7/7 for ease of use. Their feedback on color also shaped the final design.
                 </p>
-                <p class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
+                <h2 class="dt dark-gray f4 fw6 pb2 mv2 lh-title">
                     🌱 Key learning
-                </p>
+                </h2>
                 <p class="dt dark-gray f5 f5-m f4 fw4 pb4 mv2 lh-copy">
                     Prototyping with AI let me fit usability testing with internal users into a tight one-month deadline. I built a realistic replica of the product in Figma Make, so Ops colleagues tested in a setting they already knew and gave authentic, valuable feedback on the experience.
                 </p>
@@ -708,7 +740,7 @@
             <div class="cf center pv0 pv1-l">
                 <div class="fl w-100 center">
                     <a class="dt">
-                        <img class="db w-100 br2 br3-l br3-m" src="/img/pmt-31.jpg" alt="PMT">
+                        <img loading="lazy" decoding="async" class="db w-100 br2 br3-l br3-m" src="/img/pmt-31.jpg" alt="PMT">
                     </a>
                     <!--Caption-->
                     <div class="pt2 pb2">
@@ -723,7 +755,7 @@
     <div class="mw10 bg-near-white center ph0 pa pb4 pt6">
         <div class="cf">
             <div class="fl w-100 w-50-l w-50-m mh0 pa2">
-                <a href="/index" class="link lh-text">
+                <a href="/" class="link lh-text">
                     <div class="bg-moon-gray br4 pa3 pa4-l pa4-m hover-bg-gray">
                         <p class="dt white f5 f4-l f4-m fw4 mv0 lh-text h0 h2-l h3-m" style="text-decoration: none;">
                             ↖ Go back to
