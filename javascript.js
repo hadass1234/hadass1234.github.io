@@ -509,3 +509,46 @@ function init(){
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}
 })();
+
+
+// rotating word with underline: <span data-swap="trust,adopt,love">trust</span>
+// Runs after the hero word reveal above, which wraps each word in its own span.
+(function(){
+function init(){
+  var still=matchMedia('(prefers-reduced-motion:reduce)');
+  document.querySelectorAll('[data-swap]').forEach(function(el){
+    var words=el.getAttribute('data-swap').split(','), k=0;
+    if(words.length<2) return;
+    var host=el.querySelector('.word')||el, head=el.closest('h1,h2,p')||el, phrase=el.parentNode;
+    var box=document.createElement('span'); box.className='swap';
+    function fill(w){
+      var win=document.createElement('span'), roll=document.createElement('span');
+      win.className='swap-win'; roll.className='swap-roll'; roll.textContent=w;
+      win.appendChild(roll); box.replaceChildren(win);
+    }
+    fill(words[0]); host.replaceChildren(box);
+    // if the widest word would wrap, keep the phrase on its own line for every word, so lines never jump
+    function place(){
+      var prev=phrase.previousElementSibling; if(!prev) return;
+      var p=document.createElement('span'), max=0;
+      p.style.cssText='position:absolute;visibility:hidden;white-space:nowrap'; host.appendChild(p);
+      words.forEach(function(w){p.textContent=w; max=Math.max(max,p.getBoundingClientRect().width);}); p.remove();
+      phrase.style.display=''; host.style.minWidth=Math.ceil(max+1)+'px';
+      var wraps=phrase.offsetTop-prev.offsetTop>10;
+      host.style.minWidth=''; phrase.style.display=wraps?'block':'';
+    }
+    place(); window.addEventListener('resize',place);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(place);
+    setInterval(function(){
+      if(still.matches||document.hidden||head.matches(':hover')) return;
+      k=(k+1)%words.length;
+      var roll=box.querySelector('.swap-roll'), next=document.createElement('span');
+      next.className='swap-next'; next.textContent=words[k]; roll.appendChild(next);
+      box.style.width=box.getBoundingClientRect().width+'px'; void box.offsetWidth;
+      box.style.width=next.getBoundingClientRect().width+'px'; roll.classList.add('go');
+      setTimeout(function(){fill(words[k]); box.style.width='';},770);
+    },5500);
+  });
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}
+})();
