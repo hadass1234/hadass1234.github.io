@@ -13,7 +13,7 @@
 
 - [End-to-end invoicing system (Hubject, 2024)](https://hadass-sternberg.com/project-hubject-Invoice): a new B2B invoicing product for EV charging companies, from SME research to UI. 15 partners subscribed in the first 6 months.
 - [Promotional scheduling tool (iGraal, 2026)](https://hadass-sternberg.com/project-atolls-pmt): redesign of an internal ops tool so the team could trust, review and fix automated slots, prototyped with AI and validated in usability tests.
-- [B2B partner finder (Hubject, 2023)](https://hadass-sternberg.com/project-hubject-cpo): search and profile pages helping EV charging partners find and connect with each other, based on partner interviews and a design sprint. 51% of users engaged in the first 15 days.
+- [B2B partner finder (Hubject, 2023)](https://hadass-sternberg.com/project-hubject-cpo): search and profile pages helping EV charging partners find and connect with each other, based on partner interviews and a design sprint. 51 users engaged in the first 15 days.
 
 ## More
 
