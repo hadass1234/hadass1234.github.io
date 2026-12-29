@@ -3047,5 +3047,5 @@ html {
 .swap-roll{display:block;position:relative;transition:transform .7s cubic-bezier(.45,.05,.55,.95)}
 .swap-roll.go{transform:translateY(-130%)}
 .swap-next{position:absolute;left:0;top:130%}
-.swap::after{content:"";position:absolute;left:0;right:0;z-index:-1;bottom:-.05em;height:.085em;border-radius:1em;background:#ed3f1c}
+.swap::after{content:"";position:absolute;left:0;right:0;z-index:-1;bottom:.095em;height:.085em;border-radius:1em;background:#ed3f1c}
 @media (prefers-reduced-motion:reduce){.swap,.swap-roll{transition:none}}
